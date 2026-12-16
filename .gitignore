@@ -21,6 +21,7 @@ android/.gradle/
 android/local.properties
 android/app/google-services.json
 **/google-services.json
+!android/app/google-services.json
 .idea/
 # Stray Android files at repository root (the app lives under /android)
 /app/

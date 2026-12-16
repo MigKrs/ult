@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "133246293749",
+    "project_id": "salud-digital-7aed7",
+    "storage_bucket": "salud-digital-7aed7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:133246293749:android:f6c8241eca9a34594e97bc",
+        "android_client_info": {
+          "package_name": "pe.edu.uandina.salud_digital_epl"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsmV6751yt1h52o-N2iF_LiJ1kxxfa_6c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
