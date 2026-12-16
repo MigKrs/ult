@@ -1,0 +1,54 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esPropietario(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function citaValida(data) {
+      return data.keys().hasAll(['especialidad', 'fechaHora', 'estado', 'creadoEn', 'actualizadoEn'])
+        && data.keys().hasOnly(['especialidad', 'fechaHora', 'nota', 'estado', 'creadoEn', 'actualizadoEn'])
+        && data.especialidad is string && data.especialidad.size() >= 1 && data.especialidad.size() <= 80
+        && data.fechaHora is timestamp
+        && (!('nota' in data) || data.nota == null || (data.nota is string && data.nota.size() <= 240))
+        && data.estado in ['programada', 'completada']
+        && data.creadoEn is timestamp && data.actualizadoEn is timestamp;
+    }
+
+    function medicamentoValido(data) {
+      return data.keys().hasAll(['nombre', 'dosis', 'proximaToma', 'frecuenciaHoras', 'activo', 'creadoEn', 'actualizadoEn'])
+        && data.keys().hasOnly(['nombre', 'dosis', 'proximaToma', 'frecuenciaHoras', 'activo', 'creadoEn', 'actualizadoEn'])
+        && data.nombre is string && data.nombre.size() >= 1 && data.nombre.size() <= 80
+        && data.dosis is string && data.dosis.size() >= 1 && data.dosis.size() <= 40
+        && data.proximaToma is timestamp
+        && data.frecuenciaHoras is int && data.frecuenciaHoras in [8, 12, 24]
+        && data.activo is bool && data.creadoEn is timestamp && data.actualizadoEn is timestamp;
+    }
+
+    match /usuarios/{uid} {
+      allow read: if esPropietario(uid);
+      allow create, update, delete: if esPropietario(uid);
+
+      match /citas/{citaId} {
+        allow read: if esPropietario(uid);
+        allow create: if esPropietario(uid) && citaValida(request.resource.data);
+        allow update: if esPropietario(uid) && citaValida(request.resource.data)
+          && request.resource.data.creadoEn == resource.data.creadoEn;
+        allow delete: if esPropietario(uid);
+      }
+
+      match /medicamentos/{medicamentoId} {
+        allow read: if esPropietario(uid);
+        allow create: if esPropietario(uid) && medicamentoValido(request.resource.data);
+        allow update: if esPropietario(uid) && medicamentoValido(request.resource.data)
+          && request.resource.data.creadoEn == resource.data.creadoEn;
+        allow delete: if esPropietario(uid);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
