@@ -28,3 +28,7 @@ android/app/google-services.json
 /build.gradle.kts
 /settings.gradle.kts
 /gradle.properties
+# Local deliverable draft and machine-specific emulator evidence
+/docs/entrega/
+/docs/evidencias/emulador_firebase_2026-12-16.png
+/docs/evidencias/verificacion_android_firebase.txt
