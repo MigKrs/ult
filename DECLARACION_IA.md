@@ -32,8 +32,9 @@
 
 ## 4. Verificación
 
-- Comandos ejecutados: `flutter analyze` y `flutter test --reporter compact`.
-- Resultado final en el último ciclo: `No issues found!`; `All tests passed!` (8 pruebas), con Flutter 3.47.5 / Dart 3.13.4.
+- Comandos ejecutados: `flutter analyze`, `flutter test --reporter compact`, `flutter build apk --debug` y `flutter run -d emulator-5554`.
+- Resultado: `No issues found!`; `All tests passed!` (8 pruebas); APK debug compilada; Firebase conectado al arrancar en Android. Flutter 3.47.5 / Dart 3.13.4.
+- Alcance de la prueba Firebase: inicialización confirmada; registro/login/logout y lecturas/escrituras CRUD de Firestore todavía pendientes de prueba manual.
 - Pruebas manuales: `[pendientes: registro, login, ruta protegida, crear/editar/eliminar,
   tablero, logout, texto 200 %, TalkBack]`.
 - Revisión cruzada con otra IA: no realizada en esta sesión.

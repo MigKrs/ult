@@ -20,8 +20,9 @@
 | 6 | B3 · P7 | Implementar redirección, refresco de router, shell y perfil | `app_router.dart`, `router_refresh.dart`, `home_shell.dart`, `perfil_page.dart` | `flutter analyze` sin observaciones |
 | 7 | B4 · P8–P9 | Implementar modelo, DTO, repositorio, BLoC y UI de citas | `features/citas/` | `flutter analyze`; se corrigió un evento de error tipado incorrectamente |
 | 8 | B5 · P10–P12 | Implementar medicamentos y tablero calculado | `features/medicamentos/`, `features/tablero/` | `flutter analyze` sin observaciones |
-| 9 | B6 · P13–P16 | Añadir pruebas, reglas y ejecutar análisis | `test/`, `firestore.rules` | Último ciclo: `flutter analyze` limpio y 8 pruebas verdes; reglas sin emulator |
+| 9 | B6 · P13–P16 | Añadir pruebas, reglas y ejecutar análisis | `test/`, `firestore.rules` | `flutter analyze` limpio y 8 pruebas verdes; reglas sin Firebase Emulator |
 | 10 | B7 · P17–P18 | Preparar documentación y guion de demo | README, docs y plantillas | Revisión de campos pendientes; no se inventaron resultados manuales |
+| 11 | B6 · rescate de compilación Android | Diagnosticar el aviso de modo demo desde build y emulador | `android/settings.gradle.kts`, `android/app/build.gradle.kts` | Se detectaron metadatos Kotlin 2.4 incompatibles con plugin 2.2.20; se actualizó a 2.4.20 y `compilerOptions`; APK debug compilada y Firebase conectado al ejecutar en emulador |
 
 ## Errores y correcciones observados
 
@@ -31,6 +32,7 @@
 | Error de stream enviado como estado en lugar de evento BLoC | `flutter analyze` | Se añadieron eventos `CitasFallaron` y `MedicamentosFallaron` |
 | Listado de tarjetas con paréntesis mal ubicados | `flutter analyze` | Se corrigió el cierre del `Card` antes de convertir a lista |
 | Comprobación dinámica de `FirebaseAuthException` | `flutter analyze` | Se reemplazó por comprobación de tipo concreta |
+| Plugin Kotlin 2.2.20 no compilaba metadatos 2.4 incluidos por Firebase Auth | `flutter build apk --debug` | Se actualizó Kotlin Gradle Plugin a 2.4.20, se migró a `compilerOptions` y se repitió el build con éxito |
 
 ## Verificación cruzada
 
@@ -39,5 +41,5 @@ No se usó una segunda herramienta de IA en esta conversación. La revisión se 
 ## Resumen para la sustentación
 
 - **Decisión técnica:** BLoC escucha streams de repositorios; el tablero deriva el resumen y no guarda duplicados.
-- **Qué verificar:** ejecución Android, cambios de cuenta y sesión, registro real en Firebase, reglas con propietario A/B, escalado al 200 % y TalkBack.
-- **Limitación honesta:** no se afirmó que Firebase real, emulador de reglas ni demo manual hayan sido probados.
+- **Qué verificar:** login/logout, CRUD real en Firebase, reglas con propietario A/B, cambios de cuenta, escalado al 200 % y TalkBack.
+- **Limitación honesta:** se confirmó inicialización Firebase en Android; no se afirmó que Auth/CRUD reales, Firebase Emulator ni la demo manual hayan sido probados.

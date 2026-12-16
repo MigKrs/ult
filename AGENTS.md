@@ -8,7 +8,7 @@
 | Proyecto | `salud_digital_epl` · «Salud Digital» · Android `pe.edu.uandina.salud_digital_epl` |
 | Curso | SIS048 · Unidad III · 2026-II · Grupo B · UAC · docente: Mtro. Ing. Yover Collantes Valer |
 | EPL | 17/12/2026, 16:00–17:30 · 90 min · individual · IA declarada · 20 pts / 30 % |
-| Estado | Implementación base R1–R9 en revisión; analyze y tests automatizados verificados con Flutter 3.47.5 / Dart 3.13.4; Firebase real y Android pendientes |
+| Estado | Implementación R1–R9; analyze y 8 tests verificados; APK debug compila y Firebase inicializa en emulador Android; Auth/CRUD Firestore y accesibilidad manual pendientes |
 
 ## 0. Protocolo operativo para agentes
 
@@ -74,7 +74,9 @@ Flutter 3.47.5 · Dart 3.13.4 (entorno de verificación; el proyecto declara `sd
 
 **Implementado:** arranque tolerante; auth Firebase y modo memoria; router con rutas protegidas, shell y NavigationBar; DTO, BLoC y repositorios de citas/medicamentos; tablero calculado; reglas y pruebas.
 
-**Pendiente del estudiante/entorno:** identidad y firma; configuración de Firebase del aula; verificación con Firebase y reglas; recorrido en Android, accesibilidad al 200 % y TalkBack; PDF, demo y evidencia manual.
+**Verificado en este entorno:** configuración Firebase Android local, compilación APK debug e inicialización en emulador.
+
+**Pendiente del estudiante/entorno:** identidad y firma; pruebas reales de registro/login/logout y persistencia; operaciones CRUD contra Firestore y casos de reglas; accesibilidad al 200 % y TalkBack; demo y evidencia manual.
 
 ## 6. Modelo de datos y reglas esperadas
 
@@ -136,15 +138,17 @@ Feature-first: `lib/features/{auth,citas,medicamentos,tablero,perfil}/{domain,da
 ```bash
 flutter pub get
 flutter analyze                 # esperado: No issues found!
-flutter test                    # esperado: All tests passed! (3 smoke tests)
+flutter test                    # verificado: 8 pruebas pasan
+flutter build apk --debug       # verificado
+flutter run -d emulator-5554    # arranque Android/Firebase verificado
 ./tool/verificar.sh             # pub get + analyze + test
 flutter run -d <id>             # requiere emulador/dispositivo Android
 firebase deploy --only firestore:rules,firestore:indexes
 firebase emulators:start --only auth,firestore
 ```
 
-- Proyecto verificado el 16/12/2026 (Flutter 3.47.5 / Dart 3.13.4) con `flutter analyze` y `flutter test --reporter compact` sin `google-services.json`; evidencia en `docs/evidencias/verificacion_automatizada.md`.
-- SDK/emulador Android, APK, Firestore real y reglas **no** se verificaron en el entorno de generación: comprobar en laboratorio; no prometas APK verificado.
+- Proyecto verificado el 16/12/2026 (Flutter 3.47.5 / Dart 3.13.4): `flutter analyze`, 8 tests, APK debug e inicialización Firebase en emulador Android. Evidencia en `docs/evidencias/`.
+- No verificado: registro/login/logout manuales, operaciones CRUD en Firestore, casos de reglas con Emulator/usuarios A-B, TalkBack y texto al 200 %. No afirmar esos resultados hasta probarlos.
 - Sin Firebase: auth y repositorios en memoria para contingencia y tests; no inicialices Firebase en tests. Google Services se aplica solo si existe `android/app/google-services.json`.
 - `firestore.rules` contiene validación de propietario y campos, pero requiere prueba con Firebase Emulator; `android/local.properties` es local y no se versiona.
 
@@ -166,7 +170,8 @@ firebase emulators:start --only auth,firestore
 - Implementados: auth por correo y contraseña, sesión/router protegido, shell, CRUD de citas y medicamentos con BLoC, DTO/Firestore y modo memoria, tablero derivado, reglas, documentación y pruebas sin Firebase.
 - `flutter analyze`: limpio con Flutter 3.47.5 / Dart 3.13.4.
 - `flutter test`: 8 pruebas pasan (dominio, validadores, rutas y flujo de contingencia).
-- No verificado: `google-services.json` del aula, Firebase real, reglas en emulador, ejecución en dispositivo, contraste con medición, TalkBack ni escala 200 % en Android.
+- `flutter build apk --debug`: completado; `flutter run -d emulator-5554`: Firebase conectado al proyecto de Salud Digital.
+- No verificado: login/logout manuales, CRUD en Firestore, reglas con Emulator o usuarios distintos, contraste medido, TalkBack ni escala 200 %.
 - Pendiente del estudiante: nombre, código, firma, enlace/capturas de conversación, PDF, grabación/demo presencial y pruebas manuales honestas.
 
 > Implementación asistida sobre el kit oficial EPL. El estudiante debe revisar, comprender y completar sus evidencias antes de la entrega.
