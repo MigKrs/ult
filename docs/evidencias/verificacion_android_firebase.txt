@@ -1,8 +1,0 @@
-Evidencia de arranque Android/Firebase
-Fecha: 16/12/2026
-Dispositivo: emulator-5554, Android 17 (API 37)
-Comando de compilación: flutter build apk --debug
-Resultado: APK debug compilado correctamente; Google Services generó google_app_id y project_id.
-Comando de ejecución: flutter run -d emulator-5554
-Log de inicialización: Firebase conectado: salud-digital-7aed7
-Alcance de esta evidencia: confirma inicialización Firebase y ejecución Android. No confirma registro/login ni escritura/lectura CRUD en Firestore.
