@@ -32,3 +32,5 @@ android/app/google-services.json
 /docs/entrega/
 /docs/evidencias/emulador_firebase_2026-12-16.png
 /docs/evidencias/verificacion_android_firebase.txt
+# Keep project documentation local, not in this GitHub repository
+/docs/
